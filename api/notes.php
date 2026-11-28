@@ -5,6 +5,8 @@
 //   PUT    ?id= {title} -> update
 //   DELETE ?id=      -> delete
 // Copy this file as a starting point for your own resources (e.g. requests.php, users.php).
+
+declare(strict_types=1);
 require __DIR__ . '/db.php';
 
 $method = $_SERVER['REQUEST_METHOD'];

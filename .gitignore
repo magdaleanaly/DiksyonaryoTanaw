@@ -1,17 +1,29 @@
-# dependencies
+
+# Dependencies
 node_modules/
 frontend/node_modules/
 
-# local secrets (never push these)
-api/config.local.php
+# Environment variables and local secrets
 .env
 .env.*
+!.env.example
+api/config.local.php
 
-# OS / editor
+# Logs
+*.log
+npm-debug.log*
+
+# Operating system files
 .DS_Store
 Thumbs.db
-.vscode/
-.idea/
+desktop.ini
 
-# IMPORTANT: frontend/dist is NOT ignored on purpose.
-# The server publishes your BUILT app, so run "npm run build" and commit frontend/dist.
+# Editor settings
+.vscode/
+
+# Temporary files
+*.tmp
+*.bak
+
+# Production build output
+frontend/dist/
