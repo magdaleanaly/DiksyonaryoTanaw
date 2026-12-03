@@ -13,7 +13,6 @@ DROP TABLE IF EXISTS definitions;
 DROP TABLE IF EXISTS words;
 DROP TABLE IF EXISTS users;
 
-
 -- ============================================
 -- TABLE 1: USERS
 -- ============================================
@@ -28,7 +27,6 @@ CREATE TABLE users (
         NOT NULL DEFAULT 'contributor',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
 
 -- ============================================
 -- TABLE 2: WORDS
@@ -61,7 +59,6 @@ CREATE TABLE words (
         ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-
 -- ============================================
 -- TABLE 3: DEFINITIONS
 -- ============================================
@@ -81,7 +78,6 @@ CREATE TABLE definitions (
         ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-
 -- ============================================
 -- TABLE 4: EXAMPLE SENTENCES
 -- ============================================
@@ -99,7 +95,6 @@ CREATE TABLE example_sentences (
         ON DELETE CASCADE
         ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
 
 -- ============================================
 -- SAMPLE DATA: USERS
@@ -126,36 +121,35 @@ VALUES
     'moderator'
 );
 
-
 -- ============================================
 -- SAMPLE DATA: WORDS
+-- DIKSYONARYOTANAW
 -- ============================================
 
 INSERT INTO words
 (dialect_word, submitted_by, status, reviewed_by, reviewed_at)
 VALUES
 (
-    'SampleWordA',
+    'Balay',
     1,
     'approved',
     2,
     CURRENT_TIMESTAMP
 ),
 (
-    'SampleWordB',
+    'Tubig',
     1,
     'pending',
     NULL,
     NULL
 ),
 (
-    'SampleWordC',
+    'Kaon',
     1,
     'rejected',
     2,
     CURRENT_TIMESTAMP
 );
-
 
 -- ============================================
 -- SAMPLE DATA: DEFINITIONS
@@ -167,22 +161,21 @@ VALUES
 (
     1,
     'Noun',
-    'A sample English meaning.',
-    'Isang halimbawa ng kahulugan sa Filipino.'
+    'A house or place where people live.',
+    'Bahay o tirahan ng mga tao.'
 ),
 (
     2,
-    'Verb',
-    'A sample pending definition.',
-    'Isang halimbawa ng kahulugan na naghihintay ng pagsusuri.'
+    'Noun',
+    'A clear liquid that people drink.',
+    'Isang malinaw na likido na iniinom ng mga tao.'
 ),
 (
     3,
-    'Adjective',
-    'A sample rejected definition.',
-    'Isang halimbawa ng tinanggihang kahulugan.'
+    'Verb',
+    'The act of eating food.',
+    'Ang paggawa ng pagkain o pagkain ng isang tao.'
 );
-
 
 -- ============================================
 -- SAMPLE DATA: EXAMPLE SENTENCES
@@ -193,16 +186,16 @@ INSERT INTO example_sentences
 VALUES
 (
     1,
-    'SampleWordA is used in this example sentence.',
-    'Ginamit ang SampleWordA sa halimbawang pangungusap na ito.'
+    'Naa ko sa balay.',
+    'English: I am at home. Filipino: Nasa bahay ako.'
 ),
 (
     2,
-    'SampleWordB is waiting for moderator approval.',
-    'Naghihintay ang SampleWordB ng pag-apruba ng moderator.'
+    'Gusto ko og tubig.',
+    'English: I want water. Filipino: Gusto ko ng tubig.'
 ),
 (
     3,
-    'SampleWordC is a rejected sample entry.',
-    'Ang SampleWordC ay isang tinanggihang halimbawa.'
+    'Mokaon ta.',
+    'English: Let us eat. Filipino: Kumain tayo.'
 );
